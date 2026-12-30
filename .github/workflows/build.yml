@@ -1,0 +1,40 @@
+name: Build طالب برو
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  quality-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.24.5"
+          channel: stable
+          cache: true
+      - name: توليد بيانات تجريبية للبوابات (لا محتوى حقيقي بالمستودع)
+        run: python3 tool/build_data.py --demo-only
+      - run: flutter pub get
+      - name: تحليل ساكن
+        run: flutter analyze
+      - name: اختبارات
+        run: flutter test
+      - name: بناء APK
+        run: flutter build apk --release
+      - name: بصمة وحجم الملف
+        run: |
+          ls -lh build/app/outputs/flutter-apk/app-release.apk
+          sha256sum build/app/outputs/flutter-apk/app-release.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: taleb-pro-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 14

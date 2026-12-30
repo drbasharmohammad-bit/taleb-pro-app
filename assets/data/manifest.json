@@ -1,0 +1,22 @@
+{
+  "branches": {
+    "scientific": {
+      "file": "demo-scientific.json.gz",
+      "real": false,
+      "questions": 36,
+      "bytes": 3899
+    },
+    "literary": {
+      "file": "demo-literary.json.gz",
+      "real": false,
+      "questions": 36,
+      "bytes": 4460
+    },
+    "grade9": {
+      "file": "demo-grade9.json.gz",
+      "real": false,
+      "questions": 36,
+      "bytes": 3745
+    }
+  }
+}

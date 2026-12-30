@@ -1,0 +1,13 @@
+.dart_tool/
+.packages
+build/
+*.iml
+.idea/
+android/local.properties
+android/.gradle/
+# بيانات المحتوى الحقيقية محلية للتجربة فقط ولا تُرفع للمستودع العام
+assets/data/scientific.json.gz
+assets/data/literary.json.gz
+assets/data/grade9.json.gz
+assets/data/manifest.real.json
+dist/
