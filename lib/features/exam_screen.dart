@@ -274,11 +274,12 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
       canPop: _phase != _Phase.running,
       onPopInvokedWithResult: (didPop, _) async {
         if (didPop) return;
+        final router = GoRouter.of(context);
         if (await _confirmExit() && mounted) {
-          if (context.canPop()) {
-            context.pop();
+          if (router.canPop()) {
+            router.pop();
           } else {
-            context.go('/home');
+            router.go('/home');
           }
         }
       },
@@ -1368,7 +1369,7 @@ class _RingPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     const stroke = 12.0;
-    final rect = Offset(stroke / 2, stroke / 2) &
+    final rect = const Offset(stroke / 2, stroke / 2) &
         Size(size.width - stroke, size.height - stroke);
     final track = Paint()
       ..style = PaintingStyle.stroke

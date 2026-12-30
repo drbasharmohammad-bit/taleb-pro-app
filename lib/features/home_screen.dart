@@ -314,7 +314,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     const SizedBox(height: 10),
                     LinearProgressIndicator(
                       value: ((index + 1) / total).clamp(0.0, 1.0),
-                      backgroundColor: scheme.surface.withValues(alpha: 0.5),
+                      backgroundColor: scheme.surface.withOpacity(0.5),
                     ),
                   ],
                 ],

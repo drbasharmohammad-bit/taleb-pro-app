@@ -166,7 +166,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             color: selected ? scheme.primary : scheme.outlineVariant,
             width: selected ? 2 : 1,
           ),
-          color: selected ? scheme.primaryContainer.withValues(alpha: 0.35) : null,
+          color: selected ? scheme.primaryContainer.withOpacity(0.35) : null,
         ),
         padding: const EdgeInsets.all(16),
         child: Row(

@@ -11,3 +11,7 @@ assets/data/literary.json.gz
 assets/data/grade9.json.gz
 assets/data/manifest.real.json
 dist/
+
+.flutter-plugins
+.flutter-plugins-dependencies
+android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java

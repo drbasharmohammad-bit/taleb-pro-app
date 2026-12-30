@@ -53,7 +53,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _SectionTitle(
+                  const _SectionTitle(
                     icon: Icons.school_outlined,
                     title: 'الفرع الدراسي',
                   ),
@@ -87,7 +87,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         ?.copyWith(color: scheme.onSurfaceVariant),
                   ),
                   const SizedBox(height: 24),
-                  _SectionTitle(
+                  const _SectionTitle(
                     icon: Icons.brightness_6_outlined,
                     title: 'المظهر',
                   ),
@@ -122,7 +122,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     ),
                   ),
                   const SizedBox(height: 24),
-                  _SectionTitle(
+                  const _SectionTitle(
                     icon: Icons.format_size,
                     title: 'حجم الخط',
                   ),
@@ -196,7 +196,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     ),
                   ),
                   const SizedBox(height: 24),
-                  _SectionTitle(
+                  const _SectionTitle(
                     icon: Icons.apps_outlined,
                     title: 'أقسام سريعة',
                   ),
@@ -238,7 +238,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     ),
                   ),
                   const SizedBox(height: 24),
-                  _SectionTitle(
+                  const _SectionTitle(
                     icon: Icons.storage_outlined,
                     title: 'بياناتي',
                   ),
@@ -266,7 +266,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     ),
                   ),
                   const SizedBox(height: 24),
-                  _SectionTitle(
+                  const _SectionTitle(
                     icon: Icons.info_outline,
                     title: 'حول التطبيق',
                   ),
@@ -300,8 +300,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                   ],
                                 ),
                               ),
-                              Chip(
-                                label: const Text('الإصدار 1.0.0'),
+                              const Chip(
+                                label: Text('الإصدار 1.0.0'),
                                 visualDensity: VisualDensity.compact,
                               ),
                             ],

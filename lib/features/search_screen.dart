@@ -204,7 +204,6 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
   Widget _buildBody(BuildContext context, Branch branch, BranchData data) {
     _ensureIndex(data);
-    final theme = Theme.of(context);
     final subjects = data.subjects.map((s) => s.name).toList();
 
     // تطبيق البحث والفلاتر.
