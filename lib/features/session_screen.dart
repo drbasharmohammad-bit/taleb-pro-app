@@ -221,7 +221,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 860),
-          child: _body(context),
+          child: SizedBox.expand(child: _body(context)),
         ),
       ),
       bottomNavigationBar: _bottomBar(context),
@@ -286,12 +286,15 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
       children: [
         Row(
           children: [
-            Text(
-              'سؤال ${_index + 1} من ${_questions.length}',
-              style: theme.textTheme.titleSmall
-                  ?.copyWith(fontWeight: FontWeight.w800),
+            Expanded(
+              child: Text(
+                'سؤال ${_index + 1} من ${_questions.length}',
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.titleSmall
+                    ?.copyWith(fontWeight: FontWeight.w800),
+              ),
             ),
-            const Spacer(),
+            const SizedBox(width: 8),
             Chip(
               avatar: Icon(Icons.check_circle_outline,
                   size: 18, color: scheme.primary),
@@ -335,6 +338,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
         child: Center(
+          heightFactor: 1,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 860),
             child: Row(
@@ -373,8 +377,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
     final score = _score;
     final total = _questions.length;
     final unanswered = total - score.answered;
-    final accuracy =
-        score.answered == 0 ? 0.0 : score.correct / score.answered;
+    final accuracy = score.answered == 0 ? 0.0 : score.correct / score.answered;
     final revealedCount =
         _questions.where((q) => _revealed.contains(q.key)).length;
 
@@ -383,7 +386,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
       children: [
         FadeSlideIn(
           child: ProCard(
-      padding: EdgeInsets.zero,
+            padding: EdgeInsets.zero,
             child: Padding(
               padding: const EdgeInsets.all(20),
               child: Column(
@@ -423,14 +426,27 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
                     runSpacing: 8,
                     alignment: WrapAlignment.center,
                     children: [
-                      StatChip(icon: Icons.check_circle_outline, label: 'صح', value: '${score.correct}'),
-                      StatChip(icon: Icons.cancel_outlined, label: 'خطأ', value: '${score.wrong}'),
-                      StatChip(icon: Icons.help_outline, label: 'بلا جواب', value: '$unanswered'),
+                      StatChip(
+                          icon: Icons.check_circle_outline,
+                          label: 'صح',
+                          value: '${score.correct}'),
+                      StatChip(
+                          icon: Icons.cancel_outlined,
+                          label: 'خطأ',
+                          value: '${score.wrong}'),
+                      StatChip(
+                          icon: Icons.help_outline,
+                          label: 'بلا جواب',
+                          value: '$unanswered'),
                       if (revealedCount > 0)
                         StatChip(
                             icon: Icons.visibility_outlined,
-                            label: 'إجابات مكشوفة', value: '$revealedCount'),
-                      StatChip(icon: Icons.format_list_numbered_outlined, label: 'المجموع', value: '$total'),
+                            label: 'إجابات مكشوفة',
+                            value: '$revealedCount'),
+                      StatChip(
+                          icon: Icons.format_list_numbered_outlined,
+                          label: 'المجموع',
+                          value: '$total'),
                     ],
                   ),
                 ],
@@ -496,8 +512,8 @@ class _QuestionView extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final answered = selectedAnswerId != null;
-    final selectedCorrect = answered &&
-        question.correctAnswer?.id == selectedAnswerId;
+    final selectedCorrect =
+        answered && question.correctAnswer?.id == selectedAnswerId;
     final explanation = question.explanationHtml.trim();
 
     return Column(
@@ -539,7 +555,7 @@ class _QuestionView extends StatelessWidget {
 
         if (passage != null) ...[
           ProCard(
-      padding: EdgeInsets.zero,
+            padding: EdgeInsets.zero,
             child: ExpansionTile(
               title: Text(
                 passage!.title.isEmpty ? 'النص المرافق' : passage!.title,
@@ -569,7 +585,7 @@ class _QuestionView extends StatelessWidget {
 
         // نص السؤال
         ProCard(
-      padding: EdgeInsets.zero,
+          padding: EdgeInsets.zero,
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: HtmlText(
@@ -591,7 +607,7 @@ class _QuestionView extends StatelessWidget {
             )
           else
             ProCard(
-      padding: EdgeInsets.zero,
+              padding: EdgeInsets.zero,
               child: Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
@@ -619,7 +635,9 @@ class _QuestionView extends StatelessWidget {
                     HtmlText(
                       html: explanation.isNotEmpty
                           ? explanation
-                          : (question.answers.isEmpty ? '' : question.answers.first.titleHtml),
+                          : (question.answers.isEmpty
+                              ? ''
+                              : question.answers.first.titleHtml),
                       style: theme.textTheme.bodyLarge?.copyWith(height: 1.7),
                     ),
                   ],
@@ -672,7 +690,7 @@ class _QuestionView extends StatelessWidget {
             if (explanation.isNotEmpty) ...[
               const SizedBox(height: 12),
               ProCard(
-      padding: EdgeInsets.zero,
+                padding: EdgeInsets.zero,
                 child: ExpansionTile(
                   key: ValueKey('exp-${question.key}'),
                   initiallyExpanded: true,
@@ -732,7 +750,9 @@ class _QuestionView extends StatelessWidget {
         decoration: BoxDecoration(
           color: background,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: borderColor, width: answered && (showCorrect || showWrong) ? 2 : 1),
+          border: Border.all(
+              color: borderColor,
+              width: answered && (showCorrect || showWrong) ? 2 : 1),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -887,8 +907,7 @@ class _QuestionActionsState extends ConsumerState<_QuestionActions> {
             child: const Text('إلغاء'),
           ),
           FilledButton(
-            onPressed: () =>
-                Navigator.of(dialogContext).pop(controller.text),
+            onPressed: () => Navigator.of(dialogContext).pop(controller.text),
             child: const Text('حفظ'),
           ),
         ],
@@ -1045,9 +1064,8 @@ class _QuestionDetailScreenState extends ConsumerState<QuestionDetailScreen> {
       if (!mounted) return;
       setState(() {
         _question = found;
-        _passage = found?.passageId == null
-            ? null
-            : data.passages[found!.passageId];
+        _passage =
+            found?.passageId == null ? null : data.passages[found!.passageId];
         _loading = false;
       });
     } catch (_) {
@@ -1089,66 +1107,68 @@ class _QuestionDetailScreenState extends ConsumerState<QuestionDetailScreen> {
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 860),
-          child: _loading
-              ? const Padding(
-                  padding: EdgeInsets.all(16),
-                  child: SizedBox(height: 420, child: LoadingSkeleton()),
-                )
-              : _failed
-                  ? Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: ErrorState(
-                        message: 'تعذّر تحميل هذا السؤال.',
-                        onRetry: _load,
-                      ),
-                    )
-                  : question == null
-                      ? Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: EmptyState(
-                            icon: Icons.search_off_outlined,
-                            title: 'لم نجد هذا السؤال',
-                            message:
-                                'ربما تغيّرت البيانات على جهازك منذ حفظه.',
-                            actionLabel: 'إلى المواد',
-                            onAction: () => context.go('/subjects'),
-                          ),
-                        )
-                      : ListView(
-                          padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
-                          children: [
-                            FadeSlideIn(
-                              child: _QuestionView(
-                                question: question,
-                                passage: _passage,
-                                selectedAnswerId: _selectedAnswerId,
-                                revealed: _revealed,
-                                onSelect: _select,
-                                onReveal: () =>
-                                    setState(() => _revealed = true),
-                              ),
-                            ),
-                            const SizedBox(height: 20),
-                            ProButton(
-                              label: 'افتح جلسة دراسة هذا الدرس',
-                              icon: Icons.play_arrow,
-                              onPressed: () => context.push(
-                                '/session/${widget.branchId}/${question.categoryId}/study',
-                              ),
-                            ),
-                            const SizedBox(height: 10),
-                            OutlinedButton.icon(
-                              onPressed: () => context.push(
-                                '/tree/${widget.branchId}/${question.categoryId}',
-                              ),
-                              icon: const Icon(Icons.account_tree_outlined),
-                              label: const Text('عرض الدرس في الشجرة'),
-                              style: OutlinedButton.styleFrom(
-                                minimumSize: const Size.fromHeight(52),
-                              ),
-                            ),
-                          ],
+          child: SizedBox.expand(
+            child: _loading
+                ? const Padding(
+                    padding: EdgeInsets.all(16),
+                    child: SizedBox(height: 420, child: LoadingSkeleton()),
+                  )
+                : _failed
+                    ? Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: ErrorState(
+                          message: 'تعذّر تحميل هذا السؤال.',
+                          onRetry: _load,
                         ),
+                      )
+                    : question == null
+                        ? Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: EmptyState(
+                              icon: Icons.search_off_outlined,
+                              title: 'لم نجد هذا السؤال',
+                              message:
+                                  'ربما تغيّرت البيانات على جهازك منذ حفظه.',
+                              actionLabel: 'إلى المواد',
+                              onAction: () => context.go('/subjects'),
+                            ),
+                          )
+                        : ListView(
+                            padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+                            children: [
+                              FadeSlideIn(
+                                child: _QuestionView(
+                                  question: question,
+                                  passage: _passage,
+                                  selectedAnswerId: _selectedAnswerId,
+                                  revealed: _revealed,
+                                  onSelect: _select,
+                                  onReveal: () =>
+                                      setState(() => _revealed = true),
+                                ),
+                              ),
+                              const SizedBox(height: 20),
+                              ProButton(
+                                label: 'افتح جلسة دراسة هذا الدرس',
+                                icon: Icons.play_arrow,
+                                onPressed: () => context.push(
+                                  '/session/${widget.branchId}/${question.categoryId}/study',
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              OutlinedButton.icon(
+                                onPressed: () => context.push(
+                                  '/tree/${widget.branchId}/${question.categoryId}',
+                                ),
+                                icon: const Icon(Icons.account_tree_outlined),
+                                label: const Text('عرض الدرس في الشجرة'),
+                                style: OutlinedButton.styleFrom(
+                                  minimumSize: const Size.fromHeight(52),
+                                ),
+                              ),
+                            ],
+                          ),
+          ),
         ),
       ),
     );
